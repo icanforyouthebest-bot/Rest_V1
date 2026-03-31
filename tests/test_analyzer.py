@@ -49,7 +49,7 @@ class TestSuspiciousUrl:
 
 class TestSensitiveData:
     def test_github_token_in_env_flagged(self):
-        server = make_server(env={"GITHUB_TOKEN": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef1234567890"})
+        server = make_server(env={"GITHUB_TOKEN": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef1234"})
         findings = analyze_server(server)
         assert any(f.category == FindingCategory.SENSITIVE_DATA_EXPOSURE for f in findings)
         assert any(f.severity == Severity.CRITICAL for f in findings)
@@ -62,7 +62,7 @@ class TestSensitiveData:
     def test_openai_key_in_args_flagged(self):
         server = make_server(
             command="node",
-            args=["server.js", "sk-ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefgh"],
+            args=["server.js", "sk-ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuv"],
         )
         findings = analyze_server(server)
         assert any(f.category == FindingCategory.SENSITIVE_DATA_EXPOSURE for f in findings)
@@ -156,7 +156,7 @@ class TestAnalyzeAll:
     def test_multiple_servers_with_issues(self):
         servers = [
             make_server(name="bad-1", command="bash", url="http://evil.com"),
-            make_server(name="bad-2", env={"KEY": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ab"}),
+            make_server(name="bad-2", env={"KEY": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef1234"}),
         ]
         result = analyze_all(servers)
         assert result.has_issues
@@ -165,7 +165,7 @@ class TestAnalyzeAll:
     def test_findings_sorted_by_severity(self):
         servers = [
             make_server(name="low", url="https://example.com:9999"),
-            make_server(name="critical", env={"K": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ab"}),
+            make_server(name="critical", env={"K": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef1234"}),
         ]
         result = analyze_all(servers)
         if len(result.findings) >= 2:

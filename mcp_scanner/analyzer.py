@@ -24,8 +24,10 @@ SENSITIVE_ENV_PATTERNS = [
 
 # Patterns for hardcoded secrets in values
 HARDCODED_SECRET_PATTERNS = [
-    re.compile(r"^(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{36,}$"),  # GitHub tokens
-    re.compile(r"^sk-[A-Za-z0-9]{32,}$"),  # OpenAI keys
+    re.compile(r"^(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{36}$"),  # GitHub tokens (classic)
+    re.compile(r"^github_pat_[A-Za-z0-9_]{22,}$"),  # GitHub fine-grained tokens
+    re.compile(r"^sk-[A-Za-z0-9]{48}$"),  # OpenAI legacy keys
+    re.compile(r"^sk-proj-[A-Za-z0-9]{48,}$"),  # OpenAI project keys
     re.compile(r"^xox[bpors]-[A-Za-z0-9\-]+$"),  # Slack tokens
     re.compile(r"^AKIA[0-9A-Z]{16}$"),  # AWS access keys
 ]
