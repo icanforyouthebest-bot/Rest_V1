@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用者意見回饋</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans TC", Arial, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 32px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #1a202c;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #718096;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+
+    .field { margin-bottom: 20px; }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #2d3748;
+      transition: border-color 0.2s;
+      background: #f7fafc;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #4299e1;
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .rating-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .rating-group input[type="radio"] { display: none; }
+
+    .rating-group label {
+      cursor: pointer;
+      font-size: 1.6rem;
+      user-select: none;
+      filter: grayscale(1);
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .rating-group input[type="radio"]:checked + label,
+    .rating-group label:hover {
+      filter: grayscale(0);
+      transform: scale(1.2);
+    }
+
+    .error-msg {
+      color: #e53e3e;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #4299e1;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    button[type="submit"]:hover { background: #3182ce; }
+    button[type="submit"]:disabled { background: #a0aec0; cursor: default; }
+
+    #success-banner {
+      display: none;
+      background: #c6f6d5;
+      color: #276749;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    #success-banner.visible { display: block; }
+
+    .char-count {
+      font-size: 0.75rem;
+      color: #a0aec0;
+      text-align: right;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>意見回饋</h1>
+    <p class="subtitle">您的意見對我們非常重要，請填寫以下表單讓我們知道您的想法。</p>
+
+    <form id="feedback-form" novalidate>
+
+      <div class="field">
+        <label for="name">姓名</label>
+        <input type="text" id="name" name="name" placeholder="您的姓名（選填）" maxlength="60" />
+      </div>
+
+      <div class="field">
+        <label for="email">電子信箱 <span style="color:#e53e3e">*</span></label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required />
+        <span class="error-msg" id="email-error">請輸入有效的電子信箱。</span>
+      </div>
+
+      <div class="field">
+        <label for="category">類別 <span style="color:#e53e3e">*</span></label>
+        <select id="category" name="category" required>
+          <option value="">-- 請選擇 --</option>
+          <option value="bug">問題回報</option>
+          <option value="feature">功能建議</option>
+          <option value="general">一般意見</option>
+          <option value="other">其他</option>
+        </select>
+        <span class="error-msg" id="category-error">請選擇類別。</span>
+      </div>
+
+      <div class="field">
+        <label>滿意度評分 <span style="color:#e53e3e">*</span></label>
+        <div class="rating-group" id="rating-group" role="radiogroup" aria-label="滿意度評分">
+          <input type="radio" id="r1" name="rating" value="1" /><label for="r1" title="非常不滿意">😞</label>
+          <input type="radio" id="r2" name="rating" value="2" /><label for="r2" title="不滿意">😕</label>
+          <input type="radio" id="r3" name="rating" value="3" /><label for="r3" title="普通">😐</label>
+          <input type="radio" id="r4" name="rating" value="4" /><label for="r4" title="滿意">🙂</label>
+          <input type="radio" id="r5" name="rating" value="5" /><label for="r5" title="非常滿意">😄</label>
+        </div>
+        <span class="error-msg" id="rating-error">請選擇滿意度評分。</span>
+      </div>
+
+      <div class="field">
+        <label for="message">詳細內容 <span style="color:#e53e3e">*</span></label>
+        <textarea id="message" name="message" placeholder="請描述您的意見或問題…" maxlength="1000" required></textarea>
+        <div class="char-count"><span id="char-count">0</span> / 1000</div>
+        <span class="error-msg" id="message-error">請輸入詳細內容（至少 10 個字）。</span>
+      </div>
+
+      <button type="submit" id="submit-btn">送出意見</button>
+    </form>
+
+    <div id="success-banner" role="status">
+      ✅ 感謝您的意見！我們已收到您的回饋，將盡快處理。
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('feedback-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const successBanner = document.getElementById('success-banner');
+      const messageInput = document.getElementById('message');
+      const charCount = document.getElementById('char-count');
+
+      // Live character counter
+      messageInput.addEventListener('input', function () {
+        charCount.textContent = this.value.length;
+      });
+
+      function showError(id, show) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('visible', show);
+      }
+
+      function validate() {
+        let valid = true;
+
+        // Email
+        const email = document.getElementById('email').value.trim();
+        const emailOk = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+        showError('email-error', !emailOk);
+        if (!emailOk) valid = false;
+
+        // Category
+        const category = document.getElementById('category').value;
+        showError('category-error', !category);
+        if (!category) valid = false;
+
+        // Rating
+        const rating = document.querySelector('input[name="rating"]:checked');
+        showError('rating-error', !rating);
+        if (!rating) valid = false;
+
+        // Message
+        const message = messageInput.value.trim();
+        showError('message-error', message.length < 10);
+        if (message.length < 10) valid = false;
+
+        return valid;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送出中…';
+
+        // Collect data (in a real app, send to a server endpoint)
+        const payload = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          category: document.getElementById('category').value,
+          rating: document.querySelector('input[name="rating"]:checked')?.value,
+          message: messageInput.value.trim(),
+          submittedAt: new Date().toISOString(),
+        };
+        console.info('Feedback submitted:', payload);
+
+        // Simulate async submission
+        setTimeout(function () {
+          form.reset();
+          charCount.textContent = '0';
+          submitBtn.disabled = false;
+          submitBtn.textContent = '送出意見';
+          successBanner.classList.add('visible');
+          successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 800);
+      });
+    })();
+  </script>
+</body>
+</html>
